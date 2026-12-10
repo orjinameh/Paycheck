@@ -10,6 +10,7 @@ export interface EventDoc {
   agreementId?: string;
   milestone?: number;
   block: number;
+  logIndex: number;
   tx: string;
   time: number;
   /** false until the worker has reacted to the event (queued its jobs); retried on the next pass if that failed */

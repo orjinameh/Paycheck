@@ -52,6 +52,7 @@ export async function indexOnce(): Promise<number> {
         agreementId: typeof args.id === "string" ? args.id : undefined,
         milestone: args.milestone !== undefined ? Number(args.milestone) : undefined,
         block: Number(log.blockNumber),
+        logIndex: Number(log.logIndex),
         tx: log.transactionHash,
         time: await timeOf(log.blockNumber),
       };
