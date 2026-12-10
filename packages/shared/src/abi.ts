@@ -42,6 +42,7 @@ export const escrowAbi = parseAbi([
   "function token() view returns (address)",
   "function registry() view returns (address)",
   "function identity() view returns (address)",
+  "function domainSeparator() view returns (bytes32)",
 
   "event AgreementCreated(bytes32 indexed id, address indexed client, address indexed developer, address payee, address arbiter, bytes32 specHash, uint256 devAgentId, uint256 total)",
   "event MilestoneFunded(bytes32 indexed id, uint256 indexed milestone, uint256 amount, uint64 deadline)",

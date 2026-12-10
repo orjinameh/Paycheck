@@ -1,0 +1,17 @@
+{
+  "name": "paycheck",
+  "private": true,
+  "description": "Escrow on Aevum that pays for verified work",
+  "license": "MIT",
+  "packageManager": "pnpm@9.12.0",
+  "engines": { "node": ">=20.10" },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @paycheck/web --filter @paycheck/worker dev",
+    "dev:web": "pnpm --filter @paycheck/web dev",
+    "dev:worker": "pnpm --filter @paycheck/worker dev",
+    "build": "pnpm --filter @paycheck/web build",
+    "start": "pnpm --parallel --filter @paycheck/web --filter @paycheck/worker start",
+    "test": "pnpm -r test && node --test runner/test/*.test.mjs",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "network": "aevum-testnet",
+  "chainId": 44005,
+  "escrow": "0x0000000000000000000000000000000000000000",
+  "verifierRegistry": "0x0000000000000000000000000000000000000000",
+  "identityRegistry": "0x0000000000000000000000000000000000000000",
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "operator": "0x0000000000000000000000000000000000000000",
+  "deployBlock": 0,
+  "sourceCommit": "not deployed yet",
+  "deployedAt": ""
+}

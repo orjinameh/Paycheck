@@ -1,0 +1,57 @@
+# The PayCheck runner. The worker dispatches this workflow for every submitted commit; it checks out
+# the delivery at exactly that commit, runs the spec's machine checks in Docker on GitHub's machine
+# (never on PayCheck's server), and uploads report.json for the worker to seal into a verdict.
+name: PayCheck verify
+run-name: verify ${{ inputs.job_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id: { description: "worker job id", required: true, type: string }
+      repo: { description: "owner/repo of the delivery", required: true, type: string }
+      commit: { description: "commit SHA the developer signed", required: true, type: string }
+      milestone: { description: "milestone index", required: true, type: string }
+      spec_b64: { description: "base64 of the canonical acceptance spec", required: true, type: string }
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out the harness
+        uses: actions/checkout@v4
+        with:
+          path: paycheck
+          sparse-checkout: runner
+          persist-credentials: false
+
+      - name: Check out the delivery
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.repo }}
+          ref: ${{ inputs.commit }}
+          path: target
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run the checks
+        env:
+          SPEC_B64: ${{ inputs.spec_b64 }}
+          MILESTONE: ${{ inputs.milestone }}
+          EXPECTED: ${{ inputs.commit }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s' "$SPEC_B64" | base64 -d > spec.json
+          node paycheck/runner/harness.mjs --spec spec.json --milestone "$MILESTONE" --target target \
+            --out report.json --expect "$EXPECTED" --run-url "$RUN_URL"
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paycheck-report
+          path: report.json
+          retention-days: 30
