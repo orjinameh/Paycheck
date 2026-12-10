@@ -1,0 +1,15 @@
+node scripts/gen-keys.mjs
+DEPLOYER_PRIVATE_KEY 0x9A694Cd1882fB58F0B964f9B4154702A73A1843e  (kept)
+RELAYER_PRIVATE_KEY  0xd46E418bE89Ab2349df1583318bF67f157Be4ae6  (kept)
+RUNNER_AGENT_KEY     0x55A97Fb642CEDc139adF3355D1204B605d0b828D  (kept)
+REVIEWER_A_KEY       0xFaa95D383030862E2f2Fc23a42E77E49ff9EE69A  (kept)
+REVIEWER_B_KEY       0x2cBb2221eb3151e5b9d042483A96f5fc55ceA977  (kept)
+REVIEWER_C_KEY       0x822dE9D5b487510C9c2093ff502ba610B4b48234  (kept)
+AUDITOR_KEY          0xa9433a5EaA55Ee7a718942209edD6E1dfDa8a4ac  (kept)
+SHOPPER_CLIENT_KEY   0x89edECF7796f190524aFc0a46d1dd8957B605d8f  (kept)
+SHOPPER_DEV_KEY      0x41e15A31Fb3E11ff452E809D7dC3d41dbFCc20cC  (kept)
+
+Keys saved to .env.
+1. Send tQDAY and tUSD8 from the faucet to the deployer:  0x9A694Cd1882fB58F0B964f9B4154702A73A1843e
+   It needs about 0.5 tQDAY and 3 tUSD8 (1 shopper, 1.5 reviewer bonds, 0.5 spare).
+2. Then run: make fund-keys   (it funds every other key from the deployer)

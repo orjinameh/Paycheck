@@ -8,7 +8,7 @@ Built for the QDay **Aevum Builder Challenge #1**, running on the Aevum testnet 
 
 | | |
 | --- | --- |
-| Live app | `<add your deployed URL>` |
+| Live app | `https://paycheck-swart.vercel.app/` |
 | Demo video | `<add your video URL>` |
 | Contracts | [`deployments/aevum.json`](deployments/aevum.json), browse them at https://explorer-test.qday.info |
 | Judges | [`docs/JUDGING.md`](docs/JUDGING.md) maps every rubric line to the code that earns it |
