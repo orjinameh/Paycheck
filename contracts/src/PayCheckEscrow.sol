@@ -242,7 +242,6 @@ contract PayCheckEscrow is EIP712, ReentrancyGuard {
     event ArbiterApproved(address indexed arbiter, bool approved);
     event FeeRecipientSet(address feeRecipient);
     event PausedSet(bool paused);
-    event OperatorSet(address operator);
 
     // ───────────────────────── errors ─────────────────────────
 
@@ -602,12 +601,6 @@ contract PayCheckEscrow is EIP712, ReentrancyGuard {
         emit PausedSet(paused_);
     }
 
-    function setOperator(address operator_) external onlyOperator {
-        if (operator_ == address(0)) revert ZeroAddress();
-        operator = operator_;
-        emit OperatorSet(operator_);
-    }
-
     // ───────────────────────── views ─────────────────────────
 
     function getAgreement(bytes32 id) external view returns (Agreement memory) {
@@ -677,10 +670,6 @@ contract PayCheckEscrow is EIP712, ReentrancyGuard {
     function vetoDuration(uint256 amount, uint64 vetoBase) public pure returns (uint64) {
         uint256 d = uint256(vetoBase) + amount * 1 days / MAX_TOTAL;
         return d > MAX_WINDOW ? MAX_WINDOW : uint64(d);
-    }
-
-    function domainSeparator() external view returns (bytes32) {
-        return _domainSeparatorV4();
     }
 
     // ───────────────────────── internal: creation ─────────────────────────
