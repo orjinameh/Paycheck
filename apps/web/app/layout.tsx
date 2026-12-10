@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <footer className="site-footer">
             <div className="wrap">
               <p>
-                PayCheck runs on the Aevum testnet with test money only. Verdicts come from software and can be wrong, which is why every verifier posts a bond and why the client can veto.
+                PayCheck runs on the Aevum testnet with test money only. Verdicts come from software and can be wrong, which is why model reviewers put their own money behind every verdict and why the client can veto.
               </p>
               <nav className="row" style={{ gap: "6px 22px" }} aria-label="Reference">
                 <Link href="/agents">MCP and REST</Link>

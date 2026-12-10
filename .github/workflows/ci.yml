@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Install Solidity dependencies
+        run: make contracts-install
+      - name: Build, and prove the bytecode runs on the Shanghai EVM
+        run: make build
+      - name: Test (2000 fuzz runs, 128 invariant runs)
+        run: cd contracts && FOUNDRY_PROFILE=ci forge test -vv
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: Build the web app
+        run: pnpm build

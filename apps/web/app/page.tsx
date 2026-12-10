@@ -53,16 +53,16 @@ const STEPS: [string, string][] = [
   ["Submit a commit", "The developer signs a public GitHub commit. The panel looks at that exact commit, and protected files such as the tests must be identical to the agreed base."],
   ["Verifiers seal their verdicts", "The runner executes the commands in a sandbox with no network. Reviewer models read the changed code and must cite lines that really exist. Each verdict is sealed as a hash first, so nobody can copy another verifier's answer."],
   ["Verdicts open, then a veto window", "If every verifier passes, the client gets a short window to veto. After it, anyone can release the payment. A fail lets the developer fix the work and resubmit, or dispute."],
-  ["Wrong answers cost money", "Each verifier locks a bond of 10% of the milestone. If the arbiter later overturns a verdict, or a secret shopper catches a rubber stamp, the bond is slashed. Verifiers that matched the outcome share the fee."],
+  ["Wrong answers cost money", "Each model reviewer locks 10% of the milestone behind its verdict. If the arbiter later overturns the verdict, or a secret shopper catches a rubber stamp, that lock is slashed. Verifiers that matched the outcome share the fee."],
 ];
 
 const TRUST: [string, string][] = [
   ["One model cannot pay out alone", "The contract rejects a panel with two reviewers from the same model family, and a deterministic runner executes the real tests on every job. An opinion never replaces a failing test."],
   ["Reviewers cannot be talked into it", "Code is wrapped in random boundary tags and a canary token exposes a reviewer that followed instructions hidden in the code. Anything unclear escalates to the arbiter. It never becomes a pass."],
-  ["Secret shoppers keep verifiers honest", "The auditor commits on-chain to work it knows is good or bad, then submits it like any other job. A verifier that gets the known answer wrong loses part of its bond."],
+  ["Secret shoppers keep verifiers honest", "The auditor commits on-chain to work it knows is good or bad, then submits it like any other job. A reviewer that gets the known answer wrong loses everything it locked behind that verdict."],
   ["The client has the last word", "Veto a passed milestone, freeze AI verdicts, or accept early. If the developer's agent wallet changes mid-job, payment holds until it is re-checked."],
   ["Every verdict is checkable", "A report is hashed and the hash is revealed on-chain with the verdict, so it cannot be swapped afterwards. Open any report to verify its hash, its citations and the command output."],
-  ["Disputes have a clock", "An arbiter has 72 hours to rule on a dispute or an escalation. If nobody rules, the milestone reopens, and anyone can refund the client after a missed deadline."],
+  ["Disputes have a clock", "An arbiter has 72 hours to rule on a dispute or an escalation. If nobody rules, a unanimous pass is paid and anything else reopens for another attempt. Anyone can refund the client once a deadline passes with nothing delivered."],
 ];
 
 export default async function Home() {

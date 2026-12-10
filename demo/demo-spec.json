@@ -1,0 +1,49 @@
+{
+  "schema": "paycheck.spec/v1",
+  "title": "Implement slugify() for the demo app",
+  "repo": {
+    "url": "https://github.com/orjinameh/paycheck-demo-app",
+    "baseCommit": "db4798c571d579b9dc88a5c836949bf785b4d053"
+  },
+  "runtime": {
+    "image": "node:22",
+    "setup": [],
+    "timeoutSec": 120
+  },
+  "protectedPaths": [
+    "test/**",
+    "package.json"
+  ],
+  "milestones": [
+    {
+      "title": "A working slugify()",
+      "requirements": [
+        {
+          "id": "tests",
+          "text": "Every test in test/ passes.",
+          "check": {
+            "type": "command",
+            "run": "node --test"
+          }
+        },
+        {
+          "id": "file",
+          "text": "The implementation lives in src/slugify.js and exports a function.",
+          "check": {
+            "type": "file",
+            "path": "src/slugify.js",
+            "pattern": "module\\.exports"
+          }
+        },
+        {
+          "id": "general",
+          "text": "slugify removes accents from any letter, not only the ones the tests use.",
+          "check": {
+            "type": "review",
+            "rubric": "Accept a general approach such as Unicode normalization. Reject a lookup table built from the test inputs."
+          }
+        }
+      ]
+    }
+  ]
+}

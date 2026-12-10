@@ -19,9 +19,9 @@ export const cfg = {
   arbiter: (env.ARBITER_ADDRESS || "") as Address | "",
   demo: {
     repo: env.DEMO_REPO_URL || "https://github.com/orjinameh/paycheck-demo-app",
-    base: env.DEMO_BASE_COMMIT || "",
-    good: env.DEMO_GOOD_COMMIT || "",
-    bad: env.DEMO_BAD_COMMIT || "",
+    base: env.DEMO_BASE_COMMIT || "db4798c571d579b9dc88a5c836949bf785b4d053",
+    good: env.DEMO_GOOD_COMMIT || "ea312c70d6b1bfd09fb8498cc97526a20ffcda1b",
+    bad: env.DEMO_BAD_COMMIT || "7be8a1375a657518210001ad4785a0347b5e79e4",
   },
 };
 

@@ -1,0 +1,10 @@
+{
+  "name": "paycheck-demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tiny library used to demonstrate PayCheck.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

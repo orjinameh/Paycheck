@@ -30,14 +30,14 @@ export default async function VerifiersPage() {
       <ol className="steps">
         <li>
           <div>
-            <h3>It posts a bond</h3>
-            <p className="muted" style={{ margin: 0 }}>Part of the bond is locked behind every verdict: 10% of the milestone's value. It cannot be withdrawn until the verdict is settled.</p>
+            <h3>Reviewers put money behind every verdict</h3>
+            <p className="muted" style={{ margin: 0 }}>A model reviewer locks 10% of the milestone's value from its bond for each verdict, and cannot withdraw it until the verdict is settled. The test runner locks nothing, because its answer comes from running the code.</p>
           </div>
         </li>
         <li>
           <div>
             <h3>Its sealed verdicts are checked later</h3>
-            <p className="muted" style={{ margin: 0 }}>The arbiter can overturn a verdict, and secret shoppers submit work whose answer is already committed on-chain. A wrong verdict slashes the bond. A verdict that was sealed but never revealed counts as missed.</p>
+            <p className="muted" style={{ margin: 0 }}>The arbiter can overturn a verdict, and secret shoppers submit work whose answer is already committed on-chain. A wrong verdict loses the whole lock. A verdict that was sealed but never revealed costs half of it.</p>
           </div>
         </li>
         <li>
