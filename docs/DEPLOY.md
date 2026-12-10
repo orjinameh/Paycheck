@@ -17,7 +17,7 @@ The web app runs on Vercel, the worker on any host that can keep a Node process 
 | Variable | Used by | Meaning |
 | --- | --- | --- |
 | `AEVUM_RPC_URL` | all | Defaults to `https://rpc-test.qday.info` |
-| `TUSD8_ADDRESS` | all | Defaults to the Aevum tUSD8 |
+| `TUSD8_ADDRESS` | all | Defaults to the Aevum tUSgit push -u origin main solution hardcoded tamperD8 |
 | `MONGODB_URI`, `MONGODB_DB` | web, worker | Shared database. `MONGODB_DB` defaults to `paycheck` |
 | `APP_URL`, `NEXT_PUBLIC_APP_URL` | web | Public address of the site, used in the agent endpoint and the metadata |
 | `NEXT_PUBLIC_REPO_URL` | web | Optional. Shows a source link in the footer |

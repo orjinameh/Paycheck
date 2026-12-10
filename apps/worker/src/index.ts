@@ -8,6 +8,7 @@ import { indexOnce } from "./indexer";
 import { sweep } from "./keeper";
 import { claim, heartbeat, retry } from "./queue";
 import { handleReveal, handleVerify } from "./verify";
+import http from 'node:http';
 
 let stopping = false;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -22,6 +23,17 @@ async function loop(name: string, everyMs: number, fn: () => Promise<unknown>) {
     await sleep(everyMs);
   }
 }
+
+const port = Number(process.env.PORT) || 10000;
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('ok');
+  })
+  .listen(port, '0.0.0.0', () => {
+    console.log(`Health server listening on port ${port}`);
+  });
+
 
 async function worker() {
   while (!stopping) {
