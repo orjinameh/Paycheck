@@ -5,7 +5,8 @@ import { randomBytes } from "node:crypto";
 import { loadEnv, SERVER_KEYS, isKey, cast, addressOf } from "./env.mjs";
 
 const env = loadEnv();
-for (const name of SERVER_KEYS) {
+// The deployer is generated too, so one command makes every key. It is not in SERVER_KEYS: fund-keys must not fund it.
+for (const name of ["DEPLOYER_PRIVATE_KEY", ...SERVER_KEYS]) {
   const existing = env.get(name);
   if (isKey(existing)) {
     console.log(`${name.padEnd(20)} ${addressOf(existing)}  (kept)`);
@@ -19,4 +20,9 @@ for (const name of SERVER_KEYS) {
   console.log(`${name.padEnd(20)} ${address}`);
 }
 env.save();
-console.log("\nKeys saved to .env. Next: make fund-keys");
+const deployerAddress = addressOf(env.get("DEPLOYER_PRIVATE_KEY"));
+console.log(`
+Keys saved to .env.
+1. Send tQDAY and tUSD8 from the faucet to the deployer:  ${deployerAddress}
+   It needs about 0.5 tQDAY and 3 tUSD8 (1 shopper, 1.5 reviewer bonds, 0.5 spare).
+2. Then run: make fund-keys   (it funds every other key from the deployer)`);
