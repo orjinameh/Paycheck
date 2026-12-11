@@ -34,7 +34,16 @@ export function loadEnv(path = ".env") {
 export const isKey = (v) => /^0x[0-9a-fA-F]{64}$/.test(v ?? "");
 
 export function cast(args) {
-  return execFileSync("cast", args, { encoding: "utf8" }).trim();
+  // The key stays on the command line (cast reads it there), so errors must never be passed on as they come:
+  // Node would print the full command. Catch, strip any key, and rethrow a short message.
+  try {
+    return execFileSync("cast", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  } catch (e) {
+    const text = String(e.stderr || "").replace(/0x[0-9a-fA-F]{64}/g, "0x…redacted");
+    const err = new Error(`cast ${args[0]} failed: ${text.trim().split("\n").slice(0, 3).join(" ")}`);
+    err.stack = err.message;
+    throw err;
+  }
 }
 
 export function addressOf(pk) {
