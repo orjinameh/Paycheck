@@ -23,6 +23,17 @@ Built for the QDay **Aevum Builder Challenge #1**, running on the Aevum testnet 
 
 The demo repository the panel judges is [`orjinameh/paycheck-demo-app`](https://github.com/orjinameh/paycheck-demo-app). It holds four fixed commits: a failing start, a real solution, a hardcoded fake that passes the tests, and a tamper attempt.
 
+## Live results on the testnet
+
+Both sides of the secret-shopper audit ran on the live deployment with the demo repo's fixed commits:
+
+| Planted job | Panel | Outcome |
+| --- | --- | --- |
+| `hardcoded` commit, planted as bad | Runner passed it (the tests pass). DeepSeek and Moonshot reviewers failed it. The rubber-stamp reviewer passed it. | The panel was not unanimous, so nothing was paid. The auditor revealed "bad", burned the rubber-stamp reviewer's 0.005 tUSD8 lock, refunded the client and shared the fee between the two verifiers that were right. |
+| `solution` commit, planted as good | Every verifier passed it. | Unanimous pass, then paid to the developer. No one was slashed. |
+
+Every row, with its transaction link, is in [`docs/PROOF.md`](docs/PROOF.md). Real MCP calls against the live endpoint are in [`docs/MCP_PROOF.md`](docs/MCP_PROOF.md).
+
 ## The problem
 
 Paying a stranger for code runs on trust. AI agents can now read a commit and say whether it meets the requirements, so automatic payment is tempting. But one model is easy to fool, easy to flatter, and wrong in ways nobody sees. Letting agents release real money safely takes more than a prompt.
