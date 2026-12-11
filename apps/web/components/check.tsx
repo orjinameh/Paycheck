@@ -91,7 +91,7 @@ export function Check({
         <span>{attempt ? `attempt ${attempt}` : "no attempt yet"}</span>
         <i />
       </div>
-      {outcome && <div className="stamp" aria-hidden="true">{outcome === "paid" ? "Paid" : outcome === "refunded" ? "Refunded" : "With arbiter"}</div>}
+      {outcome && <div className="stamp" aria-hidden="true">{outcome === "paid" ? (signers.some((s) => s.state !== "pass") ? "Paid by ruling" : "Paid") : outcome === "refunded" ? "Refunded" : "With arbiter"}</div>}
     </figure>
   );
 }
