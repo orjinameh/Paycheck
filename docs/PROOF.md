@@ -2,7 +2,7 @@
 
 Generated from the escrow's own event log by `node scripts/proof.mjs`. Every row links to its transaction on the Aevum testnet explorer. Nothing here is typed by hand.
 
-Generated at block 5387271 on 2026-12-11T07:43:40.019Z.
+Generated at block 5387375 on 2026-12-11T07:47:38.602Z.
 
 ## Deployed contracts (Aevum testnet, chain 44005)
 
@@ -21,7 +21,7 @@ Deployed at block 5372870. Source: `4b62175628520fccc621e73a85dc9a777e2f50af`.
 - Milestones funded: **8**
 - Submissions: **8**
 - Verdicts sealed: **26**, revealed: **26**
-- Payouts: **3**, refunds: **3**, arbiter rulings: **3**
+- Payouts: **4**, refunds: **3**, arbiter rulings: **3**
 
 ## What was run live and what the tests cover
 
@@ -187,3 +187,6 @@ Run them yourself with `make test-contracts`.
 | 5387252 | Reviewer C (rubber-stamp) revealed: **Pass** | [0x5528cb75…f1a5d9](https://explorer-test.qday.info/tx/0x5528cb7545bb25c90d67260d43adf26937b74016175d0662d270332d15f1a5d9) |
 | 5387266 | Runner revealed: **Pass** | [0x1b9d9883…1db0a9](https://explorer-test.qday.info/tx/0x1b9d9883baf289ec17f7ab6874cb1b9a53378ed12a6789e43fc22fea8a1db0a9) |
 | 5387266 | Panel tally for attempt 1: **Passed** | [0x1b9d9883…1db0a9](https://explorer-test.qday.info/tx/0x1b9d9883baf289ec17f7ab6874cb1b9a53378ed12a6789e43fc22fea8a1db0a9) |
+| 5387344 | Auditor revealed the planted work was **good**, the answer it committed to in advance | [0xdf3f22c2…48d506](https://explorer-test.qday.info/tx/0xdf3f22c2f07340107331121ae8ed1a042e07f8ff490a6508102738a68e48d506) |
+| 5387344 | **Paid 0.05 tUSD8 to the developer** | [0xdf3f22c2…48d506](https://explorer-test.qday.info/tx/0xdf3f22c2f07340107331121ae8ed1a042e07f8ff490a6508102738a68e48d506) |
+| 5387344 | Fee settled, 0.0 tUSD8 to the operator and 0.0 tUSD8 shared by 4 matching verifier(s) | [0xdf3f22c2…48d506](https://explorer-test.qday.info/tx/0xdf3f22c2f07340107331121ae8ed1a042e07f8ff490a6508102738a68e48d506) |
