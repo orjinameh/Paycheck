@@ -2,7 +2,7 @@
 
 Generated from the escrow's own event log by `node scripts/proof.mjs`. Every row links to its transaction on the Aevum testnet explorer. Nothing here is typed by hand.
 
-Generated at block 5386221 on 2026-12-11T07:19:31.836Z.
+Generated at block 5386566 on 2026-12-11T07:25:42.481Z.
 
 ## Deployed contracts (Aevum testnet, chain 44005)
 
@@ -22,6 +22,29 @@ Deployed at block 5372870. Source: `4b62175628520fccc621e73a85dc9a777e2f50af`.
 - Submissions: **6**
 - Verdicts sealed: **18**, revealed: **18**
 - Payouts: **3**, refunds: **2**, arbiter rulings: **3**
+
+## What was run live and what the tests cover
+
+Everything in the Jobs section below ran on the Aevum testnet. The behaviours in the second table depend on days-long clocks or on a party acting, so they are exercised by the Foundry test suite in `contracts/test` and have not been repeated live.
+
+| Behaviour | How it is shown |
+| --- | --- |
+| Funding, submission, sealed and revealed verdicts | Live, see Jobs |
+| A split panel cannot pay and goes to the arbiter | Live, see Jobs |
+| Arbiter pays after an escalation | Live, see Jobs |
+| Unanimous pass waits out the veto window, then anyone releases | Live, see Jobs; also `test_UnanimousPass_WaitsOutVeto_ThenAnyoneReleases` |
+| Client veto, then refund, slashes the wrong pass to the client | Test: `test_VetoThenRefund_SlashesWrongPassesToClient` |
+| A veto after the window is rejected; the window is bounded | Tests: `test_VetoAfterWindow_Reverts`, `testFuzz_VetoWindowIsBounded` |
+| Arbiter silent for 72 hours: a vetoed pass pays, an escalation reopens | Tests: `test_VetoedPass_ArbiterSilent_TimeoutPays`, `test_Escalate_ArbiterSilent_TimeoutReopens` |
+| Failed milestone disputed, then paid, slashes the wrong fail to the payee | Test: `test_FailDisputedThenPaid_SlashesWrongFailToPayee` |
+| Client accepts a failed milestone early, nobody is slashed | Test: `test_Accept_PaysAFailedMilestone_WithoutSlashing` |
+| Refund after a missed deadline, with the fee returned | Tests: `test_Reclaim_OpenPastDeadline_RefundsEverything`, `test_Reclaim_FailedPastDeadlineAndDisputeWindow` |
+| Client freezes AI verdicts: everything goes to the arbiter | Test: `test_FreezeAI_RoutesEverythingToTheArbiter` |
+| Secret-shopper audit burns a reviewer that passed planted bad work | Test: `test_SecretShopper_BurnsTheReviewerThatPassedPlantedBadWork` |
+| Two reviewers from the same model family are rejected | Test: `test_Create_RevertsWhenTwoReviewersShareAFamily` |
+| An arbiter removed from the allowlist cannot rule | Test: `test_ArbiterRemovedFromAllowlist_CannotRule` |
+
+Run them yourself with `make test-contracts`.
 
 ## Jobs
 

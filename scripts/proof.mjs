@@ -21,6 +21,7 @@ const SIGS = {
   Ruled: "Ruled(bytes32,uint256,uint8)",
   VerdictOverturned: "VerdictOverturned(bytes32,uint256,uint32,uint256,address)",
   ShopperFailed: "ShopperFailed(bytes32,uint256,uint32,uint256)",
+  AuditRevealed: "AuditRevealed(bytes32,uint256,bool)",
   Paid: "Paid(bytes32,uint256,address,uint256)",
   Refunded: "Refunded(bytes32,uint256,address,uint256)",
   FeeSettled: "FeeSettled(bytes32,uint256,uint256,uint256,uint256)",
@@ -62,6 +63,7 @@ export function describe(name, topics, data) {
     case "Ruled": return `Arbiter ruled: **${RULING[Number(w(data, 0))]}**`;
     case "VerdictOverturned": return `${who(vid)}'s verdict overturned, ${usd(w(data, 0))} slashed`;
     case "ShopperFailed": return `${who(vid)} failed a secret-shopper audit, ${usd(w(data, 0))} burned`;
+    case "AuditRevealed": return `Auditor revealed the planted work was **${w(data, 0) ? "good" : "bad"}**, the answer it committed to in advance`;
     case "Paid": return `**Paid ${usd(w(data, 0))} to the developer**`;
     case "Refunded": return `**Refunded ${usd(w(data, 0))} to the client**`;
     case "FeeSettled": return `Fee settled, ${usd(w(data, 0))} to the operator and ${usd(w(data, 1))} shared by ${w(data, 2)} matching verifier(s)`;
@@ -101,6 +103,26 @@ async function main() {
   out.push("", `Deployed at block ${dep.deployBlock}. Source: \`${dep.sourceCommit ?? "see deployments/aevum.json"}\`.`, "");
   out.push("## Totals", "");
   out.push(`- Jobs on this deployment: **${byJob.size}**`, `- Milestones funded: **${count("MilestoneFunded")}**`, `- Submissions: **${count("WorkSubmitted")}**`, `- Verdicts sealed: **${count("VerdictCommitted")}**, revealed: **${count("VerdictRevealed")}**`, `- Payouts: **${count("Paid")}**, refunds: **${count("Refunded")}**, arbiter rulings: **${count("Ruled")}**`, "");
+  out.push("## What was run live and what the tests cover", "");
+  out.push("Everything in the Jobs section below ran on the Aevum testnet. The behaviours in the second table depend on days-long clocks or on a party acting, so they are exercised by the Foundry test suite in `contracts/test` and have not been repeated live.", "");
+  out.push("| Behaviour | How it is shown |", "| --- | --- |");
+  for (const [b, how] of [
+    ["Funding, submission, sealed and revealed verdicts", "Live, see Jobs"],
+    ["A split panel cannot pay and goes to the arbiter", "Live, see Jobs"],
+    ["Arbiter pays after an escalation", "Live, see Jobs"],
+    ["Unanimous pass waits out the veto window, then anyone releases", "Live, see Jobs; also `test_UnanimousPass_WaitsOutVeto_ThenAnyoneReleases`"],
+    ["Client veto, then refund, slashes the wrong pass to the client", "Test: `test_VetoThenRefund_SlashesWrongPassesToClient`"],
+    ["A veto after the window is rejected; the window is bounded", "Tests: `test_VetoAfterWindow_Reverts`, `testFuzz_VetoWindowIsBounded`"],
+    ["Arbiter silent for 72 hours: a vetoed pass pays, an escalation reopens", "Tests: `test_VetoedPass_ArbiterSilent_TimeoutPays`, `test_Escalate_ArbiterSilent_TimeoutReopens`"],
+    ["Failed milestone disputed, then paid, slashes the wrong fail to the payee", "Test: `test_FailDisputedThenPaid_SlashesWrongFailToPayee`"],
+    ["Client accepts a failed milestone early, nobody is slashed", "Test: `test_Accept_PaysAFailedMilestone_WithoutSlashing`"],
+    ["Refund after a missed deadline, with the fee returned", "Tests: `test_Reclaim_OpenPastDeadline_RefundsEverything`, `test_Reclaim_FailedPastDeadlineAndDisputeWindow`"],
+    ["Client freezes AI verdicts: everything goes to the arbiter", "Test: `test_FreezeAI_RoutesEverythingToTheArbiter`"],
+    ["Secret-shopper audit burns a reviewer that passed planted bad work", "Test: `test_SecretShopper_BurnsTheReviewerThatPassedPlantedBadWork`"],
+    ["Two reviewers from the same model family are rejected", "Test: `test_Create_RevertsWhenTwoReviewersShareAFamily`"],
+    ["An arbiter removed from the allowlist cannot rule", "Test: `test_ArbiterRemovedFromAllowlist_CannotRule`"],
+  ]) out.push(`| ${b} | ${how} |`);
+  out.push("", "Run them yourself with `make test-contracts`.", "");
   out.push("## Jobs", "");
   let n = 0;
   for (const [id, rows] of byJob) {
