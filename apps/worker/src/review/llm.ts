@@ -30,20 +30,27 @@ export async function complete(cfg: ModelConfig, system: string, user: string): 
   }
   if (cfg.provider === "openai") {
     const official = cfg.baseUrl.includes("api.openai.com");
-    const res = await post(
-      `${cfg.baseUrl}/chat/completions`,
-      { authorization: `Bearer ${cfg.apiKey}` },
-      {
-        model: cfg.model,
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-        response_format: { type: "json_object" },
-        // reasoning models spend part of this budget thinking, so leave room for the answer
-        ...(official ? { max_completion_tokens: 16000 } : { max_tokens: 6000 }),
-      },
-    );
+    const body = (jsonMode: boolean) => ({
+      model: cfg.model,
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+      // reasoning models spend part of this budget thinking, so leave room for the answer
+      ...(official ? { max_completion_tokens: 16000 } : { max_tokens: 6000 }),
+    });
+    const url = `${cfg.baseUrl}/chat/completions`;
+    const headers = { authorization: `Bearer ${cfg.apiKey}` };
+    let res;
+    try {
+      res = await post(url, headers, body(true));
+    } catch (e) {
+      // Some gateways route to backends without JSON mode. The prompt still demands strict JSON and the reply is
+      // validated against the schema either way, so retry once without the flag rather than abstain.
+      if (!/response_format/i.test(String((e as Error).message))) throw e;
+      res = await post(url, headers, body(false));
+    }
     return res.choices?.[0]?.message?.content ?? "";
   }
   throw new Error(`provider "${cfg.provider}" cannot complete`);
