@@ -1,12 +1,12 @@
 {
   "network": "aevum-testnet",
   "chainId": 44005,
-  "escrow": "0xf5b47357cb36ad3fb92148f2b6ba08b08e6c0c56",
-  "verifierRegistry": "0x025ef2a9a89a014a6b88ca81ca95fc0f4d2548a6",
-  "identityRegistry": "0x809b4238dc6c1893522c021b237fc303c1824a5e",
+  "escrow": "0xe913c303446050a1c4a5730db5f34d7fdf34ebfb",
+  "verifierRegistry": "0x64093593c16aebbcbf195208ca1c3478dd8e091f",
+  "identityRegistry": "0xf8d0c17410e56d13036087b968819afa3de4b748",
   "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
   "operator": "0x9A694Cd1882fB58F0B964f9B4154702A73A1843e",
-  "deployBlock": 5365796,
-  "sourceCommit": "8596c218d2bcca017713881d023f2499652aa04a",
-  "deployedAt": "2026-12-10T21:40:15.823Z"
+  "deployBlock": 5372870,
+  "sourceCommit": "4b62175628520fccc621e73a85dc9a777e2f50af",
+  "deployedAt": "2026-12-11T01:14:21.673Z"
 }
