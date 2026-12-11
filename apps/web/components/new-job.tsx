@@ -7,6 +7,7 @@ import { familyLabel, verifierLabel } from "@/lib/labels";
 import { useConfig } from "./hooks";
 import { Notice } from "./ui";
 import { useWallet } from "./wallet";
+import { readJson } from "@/lib/read-json";
 
 type CheckType = "command" | "file" | "review";
 interface Req { id: string; text: string; type: CheckType; run: string; expectExit: string; path: string; pattern: string; rubric: string }
@@ -152,7 +153,7 @@ export function NewJob() {
           },
         }),
       });
-      const out = await res.json();
+      const out = await readJson(res);
       if (!res.ok) throw Object.assign(new Error(out.error ?? "The job could not be saved."), { detail: out.detail });
       router.push(`/j/${out.id}`);
     } catch (e: any) {

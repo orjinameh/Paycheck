@@ -6,6 +6,7 @@ import type { JobView, MilestoneView } from "@/lib/jobs";
 import { useConfig } from "./hooks";
 import { TxLink } from "./ui";
 import { useWallet } from "./wallet";
+import { readJson } from "@/lib/read-json";
 
 const DISPUTE_WINDOW = 3 * 86_400;
 
@@ -184,7 +185,7 @@ function SubmitWork({ job, ms, refresh }: { job: JobView; ms: MilestoneView; ref
       const typed = submissionTypedData(cfg!.escrow, { agreementId: job.id as Hex, milestone: BigInt(ms.index), attempt: BigInt(attempt), commit: commitToBytes20(commit), deliveryHash: hashJson(delivery) });
       const signature = await w.signTypedData(typed);
       const res = await fetch(`/api/jobs/${job.id}/submission`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ milestone: ms.index, delivery, signature }) });
-      const out = await res.json();
+      const out = await readJson(res);
       if (!res.ok) throw new Error(out.error ?? "The submission was rejected.");
       setState({ ok: `Submitted attempt ${attempt}. The verifiers have started.` });
       await refresh();

@@ -12,6 +12,7 @@ import { useChainNow, useConfig, useJob } from "./hooks";
 import { Ledger } from "./ledger";
 import { Addr, Chip, CopyButton, Duration, Empty, Notice, Usd } from "./ui";
 import { useWallet } from "./wallet";
+import { readJson } from "@/lib/read-json";
 
 const tone = (s: number) => (s === STATE.Paid ? "pass" : s === STATE.Passed ? "pass" : s === STATE.Failed ? "fail" : s === STATE.Refunded || s === STATE.Review ? "hold" : s === STATE.Submitted ? "live" : "plain");
 
@@ -212,7 +213,7 @@ function DraftPanel({ job, refresh, now }: { job: Job; refresh: () => Promise<vo
   }
   const post = async (path: string, payload: unknown) => {
     const res = await fetch(`/api/jobs/${job.id}/${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-    const out = await res.json();
+    const out = await readJson(res);
     if (!res.ok) throw new Error(out.error ?? "The server rejected that.");
     return out;
   };
