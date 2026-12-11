@@ -1,6 +1,6 @@
 # MCP proof
 
-Real calls to the live endpoint `https://paycheck-swart.vercel.app/api/mcp`, made by `node scripts/mcp-proof.mjs` at 2026-12-11T07:23:11.087Z. Nothing here is edited by hand. The server is stateless and never holds keys: tools that need a signature return the typed data and the agent signs it with its own wallet.
+Real calls to the live endpoint `https://paycheck-swart.vercel.app/api/mcp`, made by `node scripts/mcp-proof.mjs` at 2026-12-11T07:32:13.001Z. Nothing here is edited by hand. The server is stateless and never holds keys: tools that need a signature return the typed data and the agent signs it with its own wallet.
 
 ### Handshake: initialize
 
@@ -277,7 +277,7 @@ Request:
   "params": {
     "name": "get_job",
     "arguments": {
-      "jobId": "0xYOUR_JOB_ID"
+      "jobId": "0x53b9dfd350d984b167565493ddf321088b236d328d27b5d62ecff5670b042e4f"
     }
   }
 }
@@ -289,11 +289,10 @@ Response (HTTP 200):
   "jsonrpc": "2.0",
   "id": 5,
   "result": {
-    "isError": true,
     "content": [
       {
         "type": "text",
-        "text": "{\"error\":\"A job id is a 66-character hex string starting with 0x.\"}"
+        "text": "{\n  \"jobId\": \"0x53b9dfd350d984b167565493ddf321088b236d328d27b5d62ecff5670b042e4f\",\n  \"url\": \"https://paycheck-swart.vercel.app/j/0x53b9dfd350d984b167565493ddf321088b236d328d27b5d62ecff5670b042e4f\",\n  \"onChain\": true,\n  \"parties\": {\n    \"client\": \"0xcD63F42420Ca3313e5f4b3EebbB9cf501B7AD0a9\",\n    \"developer\": \"0xD838280D6c852E904B2082f12004c2646595719a\",\n    \"payee\": \"0xD838280D6c852E904B2082f12004c2646595719a\",\n    \"arbiter\": \"0x6d49F1CAECb496168Cded09900B9ff969Fb93F4d\"\n  },\n  \"draft\": {\n    \"developerSigned\": true,\n    \"status\": \"created\",\n    \"next\": \"The client signs the funding authorization (funding_typed_data, then fund_job).\"\n  },\n  \"total\": \"50500\",\n  \"milestones\": [\n    {\n      \"milestone\": 0,\n      \"state\": \"Paid\",\n      \"amount\": \"50000\",\n      \"deadline\": \"2026-12-14T07:14:19.000Z\",\n      \"attempt\": 1,\n      \"commit\": \"0xea312c70d6b1bfd09fb8498cc97526a20ffcda1b\",\n      \"verdicts\": [\n        {\n          \"verifier\": \"Runner\",\n          \"sealed\": true,\n          \"verdict\": \"Pass\",\n          \"report\": \"https://paycheck-swart.vercel.app/r/0x07cb8bcbecd98d328d090a9e95eed24160a4e0cb11302f85b72d6d8203489219\"\n        },\n        {\n          \"verifier\": \"DeepSeek reviewer\",\n          \"sealed\": true,\n          \"verdict\": \"Pass\",\n          \"report\": \"https://paycheck-swart.vercel.app/r/0x6e545f7c54a3f3124a985335efde09ff136f9af633a7fe62bf98ac27cf6fa78c\"\n        },\n        {\n          \"verifier\": \"Moonshot reviewer\",\n          \"sealed\": true,\n          \"verdict\": \"Pass\",\n          \"report\": \"https://paycheck-swart.vercel.app/r/0xb7ae9a82d4e484d604a4decc28e37af2853fdf01c9c3da451b67637b9a7fdc9a\"\n        }\n      ],\n      \"next\": {\n        \"who\": \"nobody\",\n        \"text\": \"Paid to the developer's wallet.\"\n      }\n    }\n  ]\n}"
       }
     ]
   }

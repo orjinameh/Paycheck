@@ -21,7 +21,13 @@ async function call(title, method, params) {
   let pretty = text;
   try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch {}
   out.push(`### ${title}`, "", "Request:", "```json", JSON.stringify(body, null, 2), "```", "", `Response (HTTP ${res.status}):`, "```json", trim(pretty), "```", "");
-  console.log(`${res.ok ? "ok  " : "FAIL"} ${title} (HTTP ${res.status})`);
+  let failed = !res.ok;
+  try {
+    const j = JSON.parse(text);
+    failed = failed || Boolean(j.error) || Boolean(j.result?.isError);
+  } catch { failed = true; }
+  console.log(`${failed ? "FAIL" : "ok  "} ${title} (HTTP ${res.status})`);
+  if (failed) process.exitCode = 1;
   return text;
 }
 
