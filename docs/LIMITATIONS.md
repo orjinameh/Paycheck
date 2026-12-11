@@ -36,3 +36,8 @@ PayCheck is a testnet build. This is what it does not do, so nobody has to find 
 - Private repositories and non-GitHub hosts
 - Multiple tokens, partial payments within a milestone and streaming payments
 - Reputation for developers beyond the paid and refunded counters on-chain
+
+## Audit scoring notes
+
+- The runner is counted as "caught" by a secret-shopper audit when the tests pass but the planted work is bad (for example the `hardcoded` commit). It locks no bond, so nothing is burned, but its reliability score still drops.
+- On the live deployment, one planted-bad job was passed by the rubber-stamp reviewer and its 0.005 tUSD8 lock was burned. One planted-good job was passed by every verifier and paid.
