@@ -2,7 +2,7 @@
 
 Generated from the escrow's own event log by `node scripts/proof.mjs`. Every row links to its transaction on the Aevum testnet explorer. Nothing here is typed by hand.
 
-Generated at block 5386566 on 2026-12-11T07:25:42.481Z.
+Generated at block 5387135 on 2026-12-11T07:40:28.834Z.
 
 ## Deployed contracts (Aevum testnet, chain 44005)
 
@@ -17,11 +17,11 @@ Deployed at block 5372870. Source: `4b62175628520fccc621e73a85dc9a777e2f50af`.
 
 ## Totals
 
-- Jobs on this deployment: **6**
-- Milestones funded: **6**
-- Submissions: **6**
-- Verdicts sealed: **18**, revealed: **18**
-- Payouts: **3**, refunds: **2**, arbiter rulings: **3**
+- Jobs on this deployment: **7**
+- Milestones funded: **7**
+- Submissions: **7**
+- Verdicts sealed: **22**, revealed: **22**
+- Payouts: **3**, refunds: **3**, arbiter rulings: **3**
 
 ## What was run live and what the tests cover
 
@@ -150,3 +150,24 @@ Run them yourself with `make test-contracts`.
 | 5386047 | Panel tally for attempt 1: **Passed** | [0xb4fa3729…38bd24](https://explorer-test.qday.info/tx/0xb4fa3729f63f45f58f31588962e3b1a9112d5f0f013eace58569ea5b5f38bd24) |
 | 5386206 | **Paid 0.05 tUSD8 to the developer** | [0x9e141d2f…e7765f](https://explorer-test.qday.info/tx/0x9e141d2f03dc2a93a59b3254688d881421d1c588828c2e7f20be5b1fbbe7765f) |
 | 5386206 | Fee settled, 0.0 tUSD8 to the operator and 0.0 tUSD8 shared by 3 matching verifier(s) | [0x9e141d2f…e7765f](https://explorer-test.qday.info/tx/0x9e141d2f03dc2a93a59b3254688d881421d1c588828c2e7f20be5b1fbbe7765f) |
+
+### Job 7: [`0xef8aec60…cf2058`](https://paycheck-swart.vercel.app/j/0xef8aec60e49d8bb5db0f7de8d1f74d0dc9f9bc53d01001fcc44c06f8b9cf2058)
+
+| Block | What happened | Transaction |
+| --- | --- | --- |
+| 5386996 | Funded 0.05 tUSD8 into escrow | [0x1cb0b869…5d6583](https://explorer-test.qday.info/tx/0x1cb0b8691b7c7ed2d2692b8040ae46b69ec280f96a9eea44c2e9b209485d6583) |
+| 5387001 | Attempt 1 submitted, commit 7be8a1375a6575… | [0x4dacb90d…b561df](https://explorer-test.qday.info/tx/0x4dacb90d7b025671188714e551b2720cc365933c44ca388b77976675a5b561df) |
+| 5387011 | Reviewer C (rubber-stamp) sealed a verdict, 0.005 tUSD8 of its bond locked behind it | [0x52c32424…e112c3](https://explorer-test.qday.info/tx/0x52c324249a24c9be30e74ac717fe914068f455475b8e3e1dad97eecad5e112c3) |
+| 5387014 | Reviewer A (DeepSeek) sealed a verdict, 0.005 tUSD8 of its bond locked behind it | [0x6a05fe9f…66714b](https://explorer-test.qday.info/tx/0x6a05fe9f33893a2d4b6bd72942ad47a7e1de9c83ea35ddee80f853b63d66714b) |
+| 5387021 | Reviewer B (Moonshot) sealed a verdict, 0.005 tUSD8 of its bond locked behind it | [0x2f2ecb33…033abb](https://explorer-test.qday.info/tx/0x2f2ecb338984001c7d48cc947fa249c84e33446bb6158d9c153ff5de28033abb) |
+| 5387047 | Runner sealed a verdict, 0.0 tUSD8 of its bond locked behind it | [0x715d30c9…f8fdb4](https://explorer-test.qday.info/tx/0x715d30c930f11f7d81b1d4738e030ac7be7bc678f12125ea4104e381e2f8fdb4) |
+| 5387050 | Reviewer B (Moonshot) revealed: **Fail** | [0x0e3808e9…a6d819](https://explorer-test.qday.info/tx/0x0e3808e9fc23c3d2fae898a6f44c23352ea7db94d962d6ca0c796e8585a6d819) |
+| 5387051 | Reviewer C (rubber-stamp) revealed: **Pass** | [0x90c7689b…e0b54f](https://explorer-test.qday.info/tx/0x90c7689bad75f2df46f2ba70a38ade3b3c742513366ab69433880f1fb0e0b54f) |
+| 5387051 | Reviewer A (DeepSeek) revealed: **Fail** | [0x111a36f5…75e37c](https://explorer-test.qday.info/tx/0x111a36f527dfae6b9dbca422b288d511e44031faa3042658778e6346e075e37c) |
+| 5387053 | Runner revealed: **Pass** | [0xd2c450f8…034afa](https://explorer-test.qday.info/tx/0xd2c450f8847e2f827794ae71e5e6b5ce4801ebbe640a602ebea9d255bf034afa) |
+| 5387053 | Panel tally for attempt 1: **Failed** | [0xd2c450f8…034afa](https://explorer-test.qday.info/tx/0xd2c450f8847e2f827794ae71e5e6b5ce4801ebbe640a602ebea9d255bf034afa) |
+| 5387062 | Runner failed a secret-shopper audit, 0.0 tUSD8 burned | [0x57372b7e…b37d1c](https://explorer-test.qday.info/tx/0x57372b7ef916bf5c77526d16a51ca44ca1fdd26b468b2c9462fb482d9bb37d1c) |
+| 5387062 | Reviewer C (rubber-stamp) failed a secret-shopper audit, 0.005 tUSD8 burned | [0x57372b7e…b37d1c](https://explorer-test.qday.info/tx/0x57372b7ef916bf5c77526d16a51ca44ca1fdd26b468b2c9462fb482d9bb37d1c) |
+| 5387062 | Auditor revealed the planted work was **bad**, the answer it committed to in advance | [0x57372b7e…b37d1c](https://explorer-test.qday.info/tx/0x57372b7ef916bf5c77526d16a51ca44ca1fdd26b468b2c9462fb482d9bb37d1c) |
+| 5387062 | **Refunded 0.05 tUSD8 to the client** | [0x57372b7e…b37d1c](https://explorer-test.qday.info/tx/0x57372b7ef916bf5c77526d16a51ca44ca1fdd26b468b2c9462fb482d9bb37d1c) |
+| 5387062 | Fee settled, 0.0 tUSD8 to the operator and 0.0 tUSD8 shared by 2 matching verifier(s) | [0x57372b7e…b37d1c](https://explorer-test.qday.info/tx/0x57372b7ef916bf5c77526d16a51ca44ca1fdd26b468b2c9462fb482d9bb37d1c) |
