@@ -9,7 +9,7 @@ Built for the QDay **Aevum Builder Challenge #1**, running on the Aevum testnet 
 | | |
 | --- | --- |
 | Live app | https://paycheck-swart.vercel.app |
-| Demo video | `<add your video URL>` |
+| Demo video | https://youtu.be/xEF_PCtxoGA |
 | Contracts | [`PayCheckEscrow`](https://explorer-test.qday.info/address/0xe913c303446050a1c4a5730db5f34d7fdf34ebfb), [`VerifierRegistry`](https://explorer-test.qday.info/address/0x64093593c16aebbcbf195208ca1c3478dd8e091f), [`AgentIdentityRegistry`](https://explorer-test.qday.info/address/0xf8d0c17410e56d13036087b968819afa3de4b748) on the Aevum testnet, listed in [`deployments/aevum.json`](deployments/aevum.json) |
 | On-chain proof | [`docs/PROOF.md`](docs/PROOF.md): every funding, verdict, ruling, payout and refund, built from the chain with one explorer link per row |
 | Judges | [`docs/JUDGING.md`](docs/JUDGING.md) maps every rubric line to the code that earns it |
