@@ -1,3 +1,4 @@
+import { createServer } from "node:http";
 import { ZERO_ADDRESS } from "@paycheck/shared";
 import { addressOf } from "./clients";
 import { localVerifiers } from "./chain";
@@ -8,7 +9,6 @@ import { indexOnce } from "./indexer";
 import { sweep } from "./keeper";
 import { claim, heartbeat, retry } from "./queue";
 import { handleReveal, handleVerify } from "./verify";
-import http from 'node:http';
 
 let stopping = false;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -23,17 +23,6 @@ async function loop(name: string, everyMs: number, fn: () => Promise<unknown>) {
     await sleep(everyMs);
   }
 }
-
-const port = Number(process.env.PORT) || 10000;
-http
-  .createServer((req, res) => {
-    res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('ok');
-  })
-  .listen(port, '0.0.0.0', () => {
-    console.log(`Health server listening on port ${port}`);
-  });
-
 
 async function worker() {
   while (!stopping) {
@@ -68,6 +57,15 @@ async function main() {
   for (const v of mine) console.log(`  ${v.role.padEnd(9)} verifier #${v.vid} (${v.family}) ${v.address}`);
   if (!mine.length) console.warn("  no verifier keys are ready: this worker will index and keep deadlines moving, but will not vote");
   if (config.keys.keeper) console.log(`  keeper    ${addressOf(config.keys.keeper)}`);
+
+  // Hosts that only run web services (Render free tier) need something listening on $PORT. It answers every
+  // request with a one-line status and serves nothing else. Pinging it also keeps a sleeping free instance awake.
+  if (process.env.PORT) {
+    createServer((_req, res) => {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(JSON.stringify({ ok: true, service: "paycheck-worker", escrow: config.escrow, verifiers: mine.length }));
+    }).listen(Number(process.env.PORT), () => console.log(`  status    listening on :${process.env.PORT}`));
+  }
 
   const stop = () => {
     stopping = true;
