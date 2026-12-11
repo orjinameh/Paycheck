@@ -2,7 +2,7 @@
 
 Generated from the escrow's own event log by `node scripts/proof.mjs`. Every row links to its transaction on the Aevum testnet explorer. Nothing here is typed by hand.
 
-Generated at block 5385735 on 2026-12-11T07:10:59.542Z.
+Generated at block 5386221 on 2026-12-11T07:19:31.836Z.
 
 ## Deployed contracts (Aevum testnet, chain 44005)
 
@@ -17,11 +17,11 @@ Deployed at block 5372870. Source: `4b62175628520fccc621e73a85dc9a777e2f50af`.
 
 ## Totals
 
-- Jobs on this deployment: **5**
-- Milestones funded: **5**
-- Submissions: **5**
-- Verdicts sealed: **15**, revealed: **15**
-- Payouts: **2**, refunds: **2**, arbiter rulings: **3**
+- Jobs on this deployment: **6**
+- Milestones funded: **6**
+- Submissions: **6**
+- Verdicts sealed: **18**, revealed: **18**
+- Payouts: **3**, refunds: **2**, arbiter rulings: **3**
 
 ## Jobs
 
@@ -111,3 +111,19 @@ Deployed at block 5372870. Source: `4b62175628520fccc621e73a85dc9a777e2f50af`.
 | 5385701 | Arbiter ruled: **Refund** | [0x8ccb649d…d261f9](https://explorer-test.qday.info/tx/0x8ccb649d18ff7b5aae0f0cbfc4c0dc79cc1da36cb5cf248bcf35bed97ed261f9) |
 | 5385701 | **Refunded 0.05 tUSD8 to the client** | [0x8ccb649d…d261f9](https://explorer-test.qday.info/tx/0x8ccb649d18ff7b5aae0f0cbfc4c0dc79cc1da36cb5cf248bcf35bed97ed261f9) |
 | 5385701 | Fee settled, 0.0 tUSD8 to the operator and 0.0 tUSD8 shared by 0 matching verifier(s) | [0x8ccb649d…d261f9](https://explorer-test.qday.info/tx/0x8ccb649d18ff7b5aae0f0cbfc4c0dc79cc1da36cb5cf248bcf35bed97ed261f9) |
+
+### Job 6: [`0x53b9dfd3…042e4f`](https://paycheck-swart.vercel.app/j/0x53b9dfd350d984b167565493ddf321088b236d328d27b5d62ecff5670b042e4f)
+
+| Block | What happened | Transaction |
+| --- | --- | --- |
+| 5385956 | Funded 0.05 tUSD8 into escrow | [0x9615b654…298d2c](https://explorer-test.qday.info/tx/0x9615b6547a3fe50581882be8ea5f1f8dd964ecef4facb470ff676b3cd2298d2c) |
+| 5385979 | Attempt 1 submitted, commit ea312c70d6b1bf… | [0x9c618efa…599d54](https://explorer-test.qday.info/tx/0x9c618efae1635afc5ad9e81d1517ee82e2502ec4593d1277ce610ca153599d54) |
+| 5385991 | Reviewer A (DeepSeek) sealed a verdict, 0.005 tUSD8 of its bond locked behind it | [0xacc41b6a…a1da31](https://explorer-test.qday.info/tx/0xacc41b6a09dc021ba9fb2b117e7064992024982eb3e98b1463a83dd462a1da31) |
+| 5385997 | Reviewer B (Moonshot) sealed a verdict, 0.005 tUSD8 of its bond locked behind it | [0xd6b0e63a…1dafd9](https://explorer-test.qday.info/tx/0xd6b0e63a245770f59acde4db3cb4c2b4e619dca4ef36f2e00cad6bf14d1dafd9) |
+| 5386024 | Runner sealed a verdict, 0.0 tUSD8 of its bond locked behind it | [0x2477c4c8…757342](https://explorer-test.qday.info/tx/0x2477c4c84939d41a8e0e14a72a6e2c398e11281aa59d02e7965a3a509f757342) |
+| 5386030 | Runner revealed: **Pass** | [0x604e1901…289f02](https://explorer-test.qday.info/tx/0x604e190153a4b892acecf1e6f5b8c956dc857bbdc7e1480a3c2fae1c4a289f02) |
+| 5386031 | Reviewer B (Moonshot) revealed: **Pass** | [0x49ca1755…23e30e](https://explorer-test.qday.info/tx/0x49ca1755e0a528c31cd4f2804bc1f8c59bb6ef2ef7a8d918f6ff7f4b3423e30e) |
+| 5386047 | Reviewer A (DeepSeek) revealed: **Pass** | [0xb4fa3729…38bd24](https://explorer-test.qday.info/tx/0xb4fa3729f63f45f58f31588962e3b1a9112d5f0f013eace58569ea5b5f38bd24) |
+| 5386047 | Panel tally for attempt 1: **Passed** | [0xb4fa3729…38bd24](https://explorer-test.qday.info/tx/0xb4fa3729f63f45f58f31588962e3b1a9112d5f0f013eace58569ea5b5f38bd24) |
+| 5386206 | **Paid 0.05 tUSD8 to the developer** | [0x9e141d2f…e7765f](https://explorer-test.qday.info/tx/0x9e141d2f03dc2a93a59b3254688d881421d1c588828c2e7f20be5b1fbbe7765f) |
+| 5386206 | Fee settled, 0.0 tUSD8 to the operator and 0.0 tUSD8 shared by 3 matching verifier(s) | [0x9e141d2f…e7765f](https://explorer-test.qday.info/tx/0x9e141d2f03dc2a93a59b3254688d881421d1c588828c2e7f20be5b1fbbe7765f) |
