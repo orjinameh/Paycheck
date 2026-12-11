@@ -1,4 +1,4 @@
-import { getAddress, isAddress, parseSignature, type Address, type Hex } from "viem";
+import { getAddress, isAddress, parseSignature, verifyTypedData as verifyTypedDataLocal, type Address, type Hex } from "viem";
 import {
   agreementIdOf,
   canonicalize,
@@ -158,7 +158,16 @@ async function normalize(input: TermsInput, spec: AcceptanceSpec): Promise<Terms
 }
 
 /** viem's verifyTypedData generics reject spread typed-data objects; the arguments are checked by the builders that make them. */
-const verifyTyped = (args: any): Promise<boolean> => publicClient.verifyTypedData(args);
+const verifyTyped = async (args: any): Promise<boolean> => {
+  // An ordinary wallet signature is checked locally, with no network call. Only when that fails (a smart-contract
+  // wallet) does it ask the chain, which keeps the common path fast on a slow RPC.
+  try {
+    if (await (verifyTypedDataLocal as any)(args)) return true;
+  } catch {
+    /* fall through to the on-chain check */
+  }
+  return publicClient.verifyTypedData(args);
+};
 
 const exists = async (id: Hex) => (await publicClient.readContract({ address: cfg.escrow, abi: escrowAbi, functionName: "getAgreement", args: [id] })).client !== ZERO_ADDRESS;
 
@@ -212,15 +221,15 @@ export async function fundJob(id: Hex, input: { signature: Hex; validBefore: str
   const total = fundingTotal(terms.amounts);
   const validAfter = asBig(input.validAfter ?? 0, "validAfter");
   const validBefore = asBig(input.validBefore, "validBefore");
-  const now = BigInt(await chainNow());
-  if (validBefore <= now + 120n) throw new HttpError(400, "The authorization expires too soon. Sign it again.");
-  const ok = await verifyTyped({
-    address: terms.client,
-    ...fundingTypedData(cfg.token, { from: terms.client, to: cfg.escrow, value: total, validAfter, validBefore, nonce: id }),
-    signature: input.signature,
-  });
+  const typed = fundingTypedData(cfg.token, { from: terms.client, to: cfg.escrow, value: total, validAfter, validBefore, nonce: id });
+  // The three checks are independent, so run them together: three slow round trips become one.
+  const [chainTime, ok, balance] = await Promise.all([
+    chainNow(),
+    verifyTyped({ address: terms.client, ...typed, signature: input.signature }),
+    publicClient.readContract({ address: cfg.token, abi: usd8Abi, functionName: "balanceOf", args: [terms.client] }),
+  ]);
+  if (validBefore <= BigInt(chainTime) + 120n) throw new HttpError(400, "The authorization expires too soon. Sign it again.");
   if (!ok) throw new HttpError(422, "That signature is not from the client wallet for this job and amount.");
-  const balance = await publicClient.readContract({ address: cfg.token, abi: usd8Abi, functionName: "balanceOf", args: [terms.client] });
   if (balance < total) throw new HttpError(422, `The client wallet holds ${formatUsd8(balance)} tUSD8 but the job needs ${formatUsd8(total)} (the amounts plus the 1% fee).`);
   const { r, s, v, yParity } = parseSignature(input.signature);
   const txHash = await relay({
