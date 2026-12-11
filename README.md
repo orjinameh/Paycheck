@@ -8,10 +8,20 @@ Built for the QDay **Aevum Builder Challenge #1**, running on the Aevum testnet 
 
 | | |
 | --- | --- |
-| Live app | `https://paycheck-swart.vercel.app/` |
+| Live app | https://paycheck-swart.vercel.app |
 | Demo video | `<add your video URL>` |
-| Contracts | [`deployments/aevum.json`](deployments/aevum.json), browse them at https://explorer-test.qday.info |
+| Contracts | [`PayCheckEscrow`](https://explorer-test.qday.info/address/0xe913c303446050a1c4a5730db5f34d7fdf34ebfb), [`VerifierRegistry`](https://explorer-test.qday.info/address/0x64093593c16aebbcbf195208ca1c3478dd8e091f), [`AgentIdentityRegistry`](https://explorer-test.qday.info/address/0xf8d0c17410e56d13036087b968819afa3de4b748) on the Aevum testnet, listed in [`deployments/aevum.json`](deployments/aevum.json) |
+| On-chain proof | [`docs/PROOF.md`](docs/PROOF.md): every funding, verdict, ruling, payout and refund, built from the chain with one explorer link per row |
 | Judges | [`docs/JUDGING.md`](docs/JUDGING.md) maps every rubric line to the code that earns it |
+
+## For judges: two minutes
+
+1. Open the live app and read the check on the front page: one signature line per verifier, filled in from real on-chain reveals.
+2. Open [`docs/PROOF.md`](docs/PROOF.md). It lists the jobs that actually ran on the testnet. In the job that submitted the `hardcoded` commit, the deterministic runner **passed** it because the tests pass, a model reviewer **failed** it because the answers are hardcoded, another escalated, and the contract refused to pay on a split panel. An arbiter then ruled.
+3. Open any "Read the report" link. The page recomputes the report's hash and compares it with the hash the verifier revealed on-chain, so a report cannot be swapped afterwards.
+4. [`docs/JUDGING.md`](docs/JUDGING.md) maps each rubric line to the code that earns it, and [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) says plainly what is not done.
+
+The demo repository the panel judges is [`orjinameh/paycheck-demo-app`](https://github.com/orjinameh/paycheck-demo-app). It holds four fixed commits: a failing start, a real solution, a hardcoded fake that passes the tests, and a tamper attempt.
 
 ## The problem
 
